@@ -1,14 +1,7 @@
 {
   "name": "zeddemore-logger",
-  "version": "2.4.3",
-  "publishConfig": {
-    "access": "public"
-  },
+  "version": "3.0.0",
   "description": "Node.js logger using Morgan and Winston for thread and caller info tracking",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/beardon/zeddemore-logger.git"
-  },
   "keywords": [
     "express",
     "ldap",
@@ -17,20 +10,89 @@
     "nodejs",
     "winston"
   ],
-  "author": "Aaron Bean <aaron.bean@beardon.com> (https://beardon.com)",
-  "license": "UNLICENSED",
+  "homepage": "https://github.com/beardon/zeddemore-logger#readme",
   "bugs": {
     "url": "https://github.com/beardon/zeddemore-logger/issues"
   },
-  "homepage": "https://github.com/beardon/zeddemore-logger#readme",
-  "main": "lib/zeddemore-logger.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/beardon/zeddemore-logger.git"
+  },
+  "license": "MIT",
+  "author": "Aaron Bean <aaron.bean@beardon.com> (https://beardon.com)",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/types/esm/zeddemore-logger.d.ts",
+        "default": "./dist/esm/zeddemore-logger.js"
+      },
+      "require": {
+        "types": "./dist/types/cjs/zeddemore-logger.d.ts",
+        "default": "./dist/cjs/zeddemore-logger.js"
+      }
+    },
+    "./lib/*.js": "./dist/legacy/*.js",
+    "./lib/*": "./dist/legacy/*.js",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/cjs/zeddemore-logger.js",
+  "module": "./dist/esm/zeddemore-logger.js",
+  "types": "./dist/types/cjs/zeddemore-logger.d.ts",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "files": [
+    "dist",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "MIGRATING.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "build": "node scripts/clean.cjs && tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node scripts/build-package.cjs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "prepack": "npm run build",
+    "test": "npm run build && tsc -p test/tsconfig.json && node --test test/*.test.cjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
   "dependencies": {
-    "chalk": "^4.1.2",
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^26.6.12",
+    "chalk": "^6.0.1",
     "lodash": "^4.18.1",
     "luxon": "^3.7.2",
     "morgan": "^1.12.1",
-    "object-sizeof": "^2.6.5",
-    "uuid": "^11.1.1",
+    "object-sizeof": "^2.7.1",
+    "on-finished": "^2.4.2",
+    "safe-stable-stringify": "^3.0.1",
+    "uuid": "^14.0.3",
     "winston": "^3.19.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.1.9",
+    "@babel/eslint-parser": "^8.1.8",
+    "@babel/plugin-syntax-typescript": "^8.1.5",
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.1.1",
+    "@types/express": "^5.0.6",
+    "@types/lodash": "^4.17.28",
+    "@types/luxon": "^3.7.6",
+    "@types/morgan": "^1.9.10",
+    "@types/on-finished": "^2.3.5",
+    "axios": "^1.23.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "sequelize": "^6.37.8",
+    "sqlite3": "^6.0.1",
+    "typescript": "^7.1.2"
+  },
+  "overrides": {
+    "sequelize": {
+      "uuid": "^11.1.1"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

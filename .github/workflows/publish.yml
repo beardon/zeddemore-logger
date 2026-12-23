@@ -24,8 +24,29 @@ jobs:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
 
+      - name: Verify release tag
+        id: release
+        shell: bash
+        run: |
+          channel="$(node scripts/check-release-tag.cjs)"
+          printf 'channel=%s\n' "$channel" >> "$GITHUB_OUTPUT"
+
       - name: Install dependencies
         run: npm ci
 
+      - name: Lint
+        run: npm run lint
+
+      - name: Build and test
+        run: npm test
+
       - name: Publish package
-        run: npm publish --provenance --access public
+        shell: bash
+        env:
+          RELEASE_CHANNEL: ${{ steps.release.outputs.channel }}
+        run: |
+          case "$RELEASE_CHANNEL" in
+            default) npm publish --provenance --access public ;;
+            next) npm publish --provenance --access public --tag next ;;
+            *) echo "Invalid release channel: $RELEASE_CHANNEL" >&2; exit 1 ;;
+          esac
