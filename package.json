@@ -63,7 +63,7 @@
     "lodash": "^4.18.1",
     "luxon": "^3.7.2",
     "morgan": "^1.12.1",
-    "object-sizeof": "^2.7.1",
+    "object-sizeof": "^3.0.1",
     "on-finished": "^2.4.2",
     "safe-stable-stringify": "^3.0.1",
     "uuid": "^14.0.3",
